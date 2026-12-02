@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文本对比工具 - 快速比对文本差异 | Falin-Navi</title>
+    <meta name="description" content="法林导航提供的文本对比工具,帮助法律从业者快速对比和查找文本差异,提高文书校对效率。">
+    <meta name="keywords" content="文本对比,文本差异,文书校对,法律文书,法律工具">
+    <meta name="author" content="张明浩">
+
+    <link rel="canonical" href="./">
+    <link rel="stylesheet" href="../assets/css/semantic.min.css">
+    <link rel="stylesheet" href="../assets/css/customize.css">
+    <link rel="stylesheet" href="../assets/css/customize-home.css">
+    <link rel="stylesheet" href="../assets/css/customize-masthead.css">
+    <link rel="stylesheet" href="../assets/css/customize-donate.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="../favicon.ico">
+</head>
+
+<body>
+    <!-- 固定在顶部的导航菜单，初始状态为隐藏 -->
+    <div class="ui large top fixed borderless hidden menu">
+        <div class="ui container">
+            <a class="item loading-trigger" href="../"><i class="yellow icon"></i>法林导航</a>
+            <a class="item loading-trigger" href="../calculator/"><i class="cogs icon"></i>律师计算器</a>
+            <a class="active item loading-trigger" href="../compare/"><i class="copy icon"></i>文本对比</a>
+            <a class="item loading-trigger" href="../analytics/"><i class="search icon"></i>检索指南</a>
+            <a class="item loading-trigger" href="../donate/"><i class="info circle icon"></i>关于本站</a>
+        </div>
+    </div>
+
+    <div class="ui vertical inverted sidebar menu left">
+        <a class="item loading-trigger" href="../"><i class="yellow "></i>法林导航</a>
+        <a class="item loading-trigger" href="../calculator/"><i class="cogs icon"></i>律师计算器</a>
+        <a class="active item loading-trigger" href="../compare/"><i class="copy icon"></i>文本对比</a>
+        <a class="item loading-trigger" href="../analytics/"><i class="search icon"></i>检索指南</a>
+        <a class="item loading-trigger" href="../donate/"><i class="info circle icon"></i>关于本站</a>
+    </div>
+
+    <div class="pusher">
+                <!-- 页面顶部的主标题区域 -->
+        <div class="ui inverted vertical masthead center aligned segment zoomed">
+            <div class="ui container">
+                                <!-- 主菜单，包含一个用于触发侧边栏的按钮 -->
+                <div class="ui large secondary inverted pointing menu" style="border: none;">
+                     <!-- 触发侧边栏的按钮 -->
+                    <a class="toc item"><i class="sidebar icon"></i></a>
+                     <!-- 主菜单项，与顶部固定菜单和侧边栏菜单相同 -->
+                    <a class="item loading-trigger" href="../"><i class="yellow icon"></i>法林导航</a>
+                    <a class="item loading-trigger" href="../calculator/"><i class="calculator icon"></i>律师计算器</a>
+                    <a class="active item loading-trigger" href="../compare/"><i class="copy icon"></i>文本对比</a>
+                    <a class="item loading-trigger" href="../analytics/"><i class="search icon"></i>检索指南</a>
+                    <a class="item loading-trigger" href="../donate/"><i class="info circle icon"></i>关于本站</a>
+                </div>
+            </div>
+
+            <div class="ui text container">
+                <h1 class="ui inverted header"><i class="copy icon"></i>文本对比</h1>
+                <h2>快速对比文本差异，提高文书校对效率</h2>
+            </div>
+        </div>
+
+        <div class="compare-container">
+            <div class="container">
+                <div class="input-container">
+                    <div class="text-area">
+                        <h2>原始文本</h2>
+                        <div id="original-drop-area" class="upload-area">
+                            <p>拖拽文件到此处或</p>
+                            <label>
+                                选择文件
+                                <input type="file" id="original-file" accept=".docx">
+                            </label>
+                            <p>支持.docx格式</p>
+                        </div>
+                        <textarea id="original" placeholder="在此输入或粘贴原始文本..."></textarea>
+                    </div>
+
+                    <div class="text-area">
+                        <h2>修改后文本</h2>
+                        <div id="modified-drop-area" class="upload-area">
+                            <p>拖拽文件到此处或</p>
+                            <label>
+                                选择文件
+                                <input type="file" id="modified-file" accept=".docx">
+                            </label>
+                            <p>支持.docx格式</p>
+                        </div>
+                        <textarea id="modified" placeholder="在此输入或粘贴修改后的文本..."></textarea>
+                    </div>
+                </div>
+
+                <button id="compare-btn">开始对比</button>
+
+                <div class="info-box">
+                    <div class="legend">
+                        <div class="legend-item">
+                            <span class="diff-add-dot"></span>
+                            <span>新增内容</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="diff-remove-dot"></span>
+                            <span>删除内容</span>
+                        </div>
+                    </div>
+                    <div id="stats" class="stats">
+                        对比结果统计将在这里显示
+                    </div>
+                </div>
+
+                <div id="result" class="result">
+                    对比结果将在这里显示
+                </div>
+            </div>
+        </div>
+
+        <div class="ui inverted vertical footer segment">
+            <div class="item" style="text-align:center">&copy;2017 Designed and built with all the love and passion in
+                the world by 张明浩.</div>
+            <div class="item" style="text-align:center"><a class="item" href="https://beian.miit.gov.cn"
+                    target="_blank">黑ICP备2021005096号</a></div>
+        </div>
+    </div>
+    <script src="../assets/js/jquery-3.2.1.min.js"></script>
+    <script src="../assets/js/semantic.min.js"></script>
+    <script src="../assets/js/customize.js"></script>
+    <!-- <script type="text/javascript" src="../assets/js/customize-home.js"></script> -->
+    <script src="mammoth.browser.min.js"></script>
+    <script src="diff_match_patch_uncompressed.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

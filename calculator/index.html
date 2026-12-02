@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>法林导航 - 专注提高法律人工作效率 | Falin-Navi</title>
+    <meta name="description" content="法林导航是专注于提高法律人工作效率的专业导航网站。了解我们的使命、更新历史和如何支持我们继续为法律从业者提供优质服务。">
+    <meta name="keywords" content="法林导航,关于我们,更新历史,赞助支持,法律导航,法律资源">
+    <meta name="author" content="张明浩">
+
+    <link rel="canonical" href="./">
+    <link rel="stylesheet" href="../assets/css/semantic.min.css">
+    <!-- <link rel="stylesheet" href="../assets/css/customize.css"> -->
+    <link rel="stylesheet" href="../assets/css/customize-donate.css">
+    <link rel="stylesheet" href="../assets/css/customize-masthead.css">
+    <!-- <link rel="apple-touch-icon" href="../apple-touch-icon.png"> -->
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../calculator/styles.css">
+
+</head>
+
+<body>
+    <!-- 固定在顶部的导航菜单，初始状态为隐藏 -->
+    <div class="ui large top fixed borderless hidden menu">
+        <div class="ui container">
+            <a class="item loading-trigger" href="../"><i class="yellow icon"></i>法林导航</a>
+            <a class="active item loading-trigger" href="../calculator/"><i class="cogs icon"></i>律师计算器</a>
+            <a class="item loading-trigger" href="../compare/"><i class="copy icon"></i>文本对比</a>
+            <a class="item loading-trigger" href="../analytics/"><i class="search icon"></i>检索指南</a>
+            <a class="item loading-trigger" href="../donate/"><i class="info circle icon"></i>关于本站</a>
+        </div>
+    </div>
+
+    <!-- 侧边栏菜单，用于移动设备 -->
+    <div class="ui vertical inverted sidebar menu">
+        <!-- 侧边栏菜单项，与顶部菜单项相同 -->
+        <a class="item loading-trigger" href="../"><i class="yellow icon"></i>法林导航</a>
+        <a class="active item loading-trigger" href="../calculator/"><i class="cogs icon"></i>律师计算器</a>
+        <a class="item loading-trigger" href="../compare/"><i class="copy icon"></i>文本对比</a>
+        <a class="item loading-trigger" href="../analytics/"><i class="search icon"></i>检索指南</a>
+        <a class="item loading-trigger" href="../donate/"><i class="info circle icon"></i>关于本站</a>
+    </div>
+
+    <!-- 主要内容区域 -->
+    <div class="pusher">
+        <!-- 页面顶部的主标题区域 -->
+        <div class="ui inverted vertical masthead center aligned segment zoomed">
+            <div class="ui container">
+                <!-- 主菜单，包含一个用于触发侧边栏的按钮 -->
+                <div class="ui large secondary inverted pointing menu" style="border: none;">
+                    <!-- 触发侧边栏的按钮 -->
+                    <a class="toc item"><i class="sidebar icon"></i></a>
+                    <!-- 主菜单项，与顶部固定菜单和侧边栏菜单相同 -->
+                    <a class="item loading-trigger" href="../"><i class="yellow icon"></i>法林导航</a>
+                    <a class="active item loading-trigger" href="../calculator/"><i class="cogs icon"></i>律师计算器</a>
+                    <a class="item loading-trigger" href="../compare/"><i class="copy icon"></i>文本对比</a>
+                    <a class="item loading-trigger" href="../analytics/"><i class="search icon"></i>检索指南</a>
+                    <a class="item loading-trigger" href="../donate/"><i class="info circle icon"></i>关于本站</a>
+                </div>
+            </div>
+
+            <div class="ui text container">
+                <h1 class="ui inverted header"><i class="line chart icon"></i>律师计算器</h1>
+                <h2>律师计算器，专注于提高您的计算效率 </h2>
+            </div>
+        </div>
+        <div class="main-container">
+            <div class="calculator-container">
+                <!-- <h1>多功能计算器</h1> -->
+                <!-- <p>风险提示：测试阶段，所有结果仅供参考，供测试反馈，不可用于实际案件计算。</p> -->
+                <div class="calculator-selector">
+                    <button id="interest-selector" class="active">利息计算器</button>
+                    <button id="time-selector">时间计算器</button>
+                    <button id="fee-selector">诉讼仲裁费计算器</button>
+                </div>
+
+                <!-- 利息计算器 -->
+                <div id="interest-calculator" class="calculator-section">
+                    <div class="sub-calculator-selector">
+                        <button id="lpr-selector" class="active">LPR利息</button>
+                        <button id="benchmark-selector">同期同类贷款</button>
+                        <button id="penalty-selector">违约金及固定利率</button>
+                        <button id="mixed-selector">混合利率</button>
+                    </div>
+
+                    <!-- LPR利息计算器 -->
+                    <div id="lpr-calculator" class="sub-calculator">
+                         <p>更新：2025年9月22日贷款市场报价利率（LPR）为：1年期LPR为3.0%，5年期以上LPR为3.5%。<a href="http://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125440/3876551/index.html" target="_blank">官方链接</a></p>
+                        <form id="interest-form">
+                            <div class="form-group">
+                                <label for="principal">输入金额：</label>
+                                <input type="number" id="principal" name="principal" required min="0" step="0.01">
+                                <span id="principal-uppercase"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="start-date">开始日期:</label>
+                                <input type="date" id="start-date" name="start-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="end-date">截止日期:</label>
+                                <input type="date" id="end-date" name="end-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="day-count-method">天数算法:</label>
+                                <select class="ui dropdown" id="day-count-method" name="day-count-method">
+                                    <option value="both">前后日期均计算</option>
+                                    <option value="exclude-start">不算前只算后</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="year-day">自然年天数基准:</label>
+                                <select class="ui dropdown" id="year-day" name="year-day">
+                                    <option value="360">360天</option>
+                                    <option value="365">365天</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="rate-mode">利率模式:</label>
+                                <select class="ui dropdown" id="rate-mode" name="rate-mode">
+                                    <option value="1-year">一年期LPR利率</option>
+                                    <option value="5-year">五年期LPR利率</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="rate-multiplier">利率倍率:</label>
+                                <input type="number" id="rate-multiplier" name="rate-multiplier" required min="0"
+                                    step="0.01" value="1">
+                            </div>
+                            <button type="submit">计算</button>
+                        </form>
+                        <div id="result"></div>
+                    </div>
+
+                    <!-- 同期同类贷款计算器 -->
+                    <div id="benchmark-calculator" class="sub-calculator" style="display: none;">
+                        <p>按照同期同类贷款利率计算。数据日期：2006-08-19至2015-10-24'</p>
+                        <form id="benchmark-form">
+                            <div class="form-group">
+                                <label for="benchmark-principal">输入金额：</label>
+                                <input type="number" id="benchmark-principal" name="benchmark-principal" required
+                                    min="0" step="0.01">
+                                <span id="benchmark-principal-uppercase"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="benchmark-start-date">开始日期:</label>
+                                <input type="date" id="benchmark-start-date" name="benchmark-start-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="benchmark-end-date">截止日期:</label>
+                                <input type="date" id="benchmark-end-date" name="benchmark-end-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="benchmark-day-count-method">天数算法:</label>
+                                <select class="ui dropdown" id="benchmark-day-count-method" name="benchmark-day-count-method">
+                                    <option value="both">前后日期均计算</option>
+                                    <option value="exclude-start">不算前只算后</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="benchmark-year-day">自然年天数基准:</label>
+                                <select class="ui dropdown" id="benchmark-year-day" name="benchmark-year-day">
+                                    <option value="360">360天</option>
+                                    <option value="365">365天</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="benchmark-rate-mode">利率模式:</label>
+                                <select class="ui dropdown" id="benchmark-rate-mode" name="benchmark-rate-mode">
+                                    <option value="6m">六个月以内（含六个月）</option>
+                                    <option value="1y">六个月至一年（含一年）</option>
+                                    <option value="3y">一至三年（含三年）</option>
+                                    <option value="5y">三至五年（含五年）</option>
+                                    <option value="5y+">五年以上</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="benchmark-rate-multiplier">利率倍率:</label>
+                                <input type="number" id="benchmark-rate-multiplier" name="benchmark-rate-multiplier"
+                                    required min="0" step="0.01" value="1">
+                            </div>
+                            <button type="submit">计算</button>
+                        </form>
+                        <div id="benchmark-result"></div>
+                    </div>
+
+                    <!-- 违约金及固定利率计算器 -->
+                    <div id="penalty-calculator" class="sub-calculator" style="display: none;">
+                        <form id="penalty-form">
+                            <div class="form-group">
+                                <label for="penalty-principal">输入金额：</label>
+                                <input type="number" id="penalty-principal" name="penalty-principal" required min="0"
+                                    step="0.01">
+                                <span id="penalty-principal-uppercase"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="penalty-type">计算类型：</label>
+                                <select class="ui dropdown" id="penalty-type" name="penalty-type">
+                                    <option value="fixed-rate">固定利率</option>
+                                    <option value="penalty">违约金</option>
+                                </select>
+                            </div>
+                            <div id="fixed-rate-options">
+                                <div class="form-group">
+                                    <label for="fixed-rate-type">固定利率类型：</label>
+                                    <select class="ui dropdown" id="fixed-rate-type" name="fixed-rate-type">
+                                        <option value="year">固定年利率</option>
+                                        <option value="month">固定月利率</option>
+                                        <option value="day">固定日利率</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="fixed-rate">利率（%）:</label>
+                                    <input type="number" id="fixed-rate" name="fixed-rate" min="0" step="0.01" required>
+                                </div>
+                            </div>
+                            <div id="penalty-options" style="display: none;">
+                                <div class="form-group">
+                                    <label for="penalty-rate-type">违约金计算方式：</label>
+                                    <select class="ui dropdown" id="penalty-rate-type" name="penalty-rate-type">
+                                        <option value="percent">百分之几</option>
+                                        <option value="permille">千分之几</option>
+                                        <option value="basis-point">万分之几</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="penalty-rate">违约金率：</label>
+                                    <input type="number" id="penalty-rate" name="penalty-rate" min="0" step="0.01">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="penalty-day-count-method">天数计算方法:</label>
+                                <select class="ui dropdown" id="penalty-day-count-method">
+                                    <option value="both">首尾都算</option>
+                                    <option value="exclude-end">算头不算尾</option>
+                                </select>
+                            </div>
+                            <!-- <div id="penalty-days">计息天数: 0天</div> -->
+                            <div class="form-group">
+                                <label for="penalty-start-date">开始日期:</label>
+                                <input type="date" id="penalty-start-date" name="penalty-start-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="penalty-end-date">结束日期:</label>
+                                <input type="date" id="penalty-end-date" name="penalty-end-date" required>
+                            </div>
+
+                            <button type="submit">计算</button>
+                        </form>
+                        <div id="penalty-result"></div>
+                    </div>
+
+                    <!-- 混合利率计算器 -->
+                    <div id="mixed-calculator" class="sub-calculator" style="display: none;">
+                        <p>按照LPR利率和同期同类贷款利率混合计算，自动判断输入日期适用的利率档。</p>
+                        <form id="mixed-form">
+                            <div class="form-group">
+                                <label for="mixed-principal">输入金额：</label>
+                                <input type="number" id="mixed-principal" name="mixed-principal" required min="0"
+                                    step="0.01">
+                                <span id="mixed-principal-uppercase"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="mixed-start-date">开始日期:</label>
+                                <input type="date" id="mixed-start-date" name="mixed-start-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="mixed-end-date">截止日期:</label>
+                                <input type="date" id="mixed-end-date" name="mixed-end-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="mixed-day-count-method">天数算法:</label>
+                                <select class="ui dropdown" id="mixed-day-count-method" name="mixed-day-count-method">
+                                    <option value="both">前后日期均计算</option>
+                                    <option value="exclude-start">不算前只算后</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="mixed-year-day">自然年天数基准:</label>
+                                <select class="ui dropdown" id="mixed-year-day" name="mixed-year-day">
+                                    <option value="360">360天</option>
+                                    <option value="365">365天</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="mixed-rate-multiplier">利率倍率:</label>
+                                <input type="number" id="mixed-rate-multiplier" name="mixed-rate-multiplier" required
+                                    min="0" step="0.01" value="1">
+                            </div>
+                            <button type="submit">计算</button>
+                        </form>
+                        <div id="mixed-result"></div>
+                    </div>
+                </div>
+
+                <!-- 时间计算器 -->
+                <div id="time-calculator" class="calculator-section" style="display: none;">
+                    <div class="sub-calculator-selector">
+                        <button id="workday-selector" class="active">工作日计算</button>
+                        <button id="natural-day-selector">自然日计算</button>
+                        <button id="day-diff-selector">天数差计算</button>
+                        <button id="hour-selector">小时计算</button>
+                        <button id="workday-check-selector">工作日判断</button>
+                        <button id="age-selector">年龄计算</button>
+                    </div>
+
+                    <!-- 工作计算器 -->
+                    <div id="workday-calculator" class="sub-calculator">
+                        <!-- <h1>工作日计算器</h1> -->
+                        <p>计算某个日期往后/往前几个工作日，不包含输入开始日期当日，以次日开始起算。<br>例如输入2024-09-29，1个工作日，输出结果是2024-09-30</p>
+                        <label for="inputDate">选择开始日期：</label>
+                        <input type="date" id="inputDateWork" lang="zh-CN">
+                        <label for="direction">选择计算方向：</label>
+                        <select class="ui dropdown" id="direction">
+                            <option value="forward">此日往后计算</option>
+                            <option value="backward">此日往前计算</option>
+                        </select>
+                        <label for="workdays">输入工作日天数：</label>
+                        <input type="number" id="workdays" min="1">
+                        <button onclick="calculateWorkday()">计算</button>
+                        <p class="result" id="workdayResult"></p>
+                    </div>
+
+                    <!-- 自然日计算器 -->
+                    <div id="natural-day-calculator" class="sub-calculator" style="display: none;">
+                        <!-- <h1>自然日计算器</h1> -->
+                        <p>计算某个日期往后/往前几个自然日，不包含输入开始日期当日，以次日开始起算。<br>例如输入2024-09-29，1个工作日，输出结果是2024-09-30
+                            <br>一般用于计算上诉期、判决履行日等以自然日为标准的日期计算。
+                        </p>
+                        <label for="inputDateCalc">输入日期:</label>
+                        <input type="date" id="inputDateCalc" required>
+                        <label for="option">选择:</label>
+                        <select class="ui dropdown" id="option">
+                            <option value="之前">此日往前计算</option>
+                            <option value="之后">此日往后计算</option>
+                        </select>
+                        <label for="daysCalc">输入天数:</label>
+                        <input type="number" id="daysCalc" required>
+                        <button onclick="calculateDate()">计算</button>
+                        <p class="result" id="dateCalcResult"></p>
+                    </div>
+
+                    <!-- 天数差计算器 -->
+                    <div id="day-diff-calculator" class="sub-calculator" style="display: none;">
+                        <!-- <h1>天数差计算器</h1> -->
+                        <p>计算两个日期之间的差距，按自然日计算。今日和明日相差1日。</p>
+                        <label for="startDate">起始日期:</label>
+                        <input type="date" id="startDate" required>
+                        <label for="endDate">结束日期:</label>
+                        <input type="date" id="endDate" required>
+                        <button onclick="calculateDifference()">日期相差</button>
+                        <p class="result" id="resultDays"></p>
+                        <p class="result" id="resultMonths"></p>
+                        <p class="result" id="resultYears"></p>
+                    </div>
+
+                    <!-- 小时计算器 -->
+                    <div id="hour-calculator" class="sub-calculator" style="display: none;">
+                        <!-- <h1>小时计算器</h1> -->
+                        <p>将小时转换成天数和年数。</p>
+                        <label for="hours">输入小时数:</label>
+                        <input type="number" id="hoursCalc" required>
+                        <button onclick="calculate()">计算</button>
+                        <p class="result" id="hourCalcResult1"></p>
+                        <p class="result" id="hourCalcResult2"></p>
+                    </div>
+
+                    <!-- 工作日判断器 -->
+                    <div id="workday-check-calculator" class="sub-calculator" style="display: none;">
+                        <!-- <h1>工作日判断器</h1> -->
+                        <p>输入日期，判断这个日期是否为工作日</p>
+                        <input type="date" id="dateInputWorkday" />
+                        <button onclick="checkWorkdayAndWeekday()">检查</button>
+                        <p class="result" id="workdayCheckResult"></p>
+                    </div>
+
+                    <!-- 年龄计算器 -->
+                    <div id="age-calculator" class="sub-calculator" style="display: none;">
+                        <!-- <h1>年龄计算器</h1> -->
+                        <label for="birthday">输入生日:</label>
+                        <input type="date" id="birthday" required>
+                        <button onclick="calculateAgeFromBirthday()">计算年龄</button>
+                        <p class="result" id="ageFromBirthdayResult"></p>
+
+                        <label for="age">输入年龄:</label>
+                        <input type="number" id="age" required>
+                        <button onclick="calculateBirthYear()">计算出生年份</button>
+                        <p class="result" id="birthYearResult"></p>
+
+                        <label for="birthYear">输入出生年份:</label>
+                        <input type="number" id="birthYear" required>
+                        <button onclick="calculateAgeFromBirthYear()">计算年龄</button>
+                        <p class="result" id="ageFromBirthYearResult"></p>
+                    </div>
+                </div>
+
+                <!-- 诉讼仲裁费计算器 -->
+                <div id="fee-calculator" class="calculator-section" style="display: none;">
+                    <div class="sub-calculator-selector">
+                        <button id="litigation-fee-selector" class="active">诉讼费计算</button>
+                        <button id="arbitration-fee-selector">哈尔滨仲裁委仲裁费计算</button>
+                    </div>
+
+                    <!-- 诉讼费计算器 -->
+                    <div id="litigation-fee-calculator" class="sub-calculator">
+                        <!-- <h1>诉讼费计算器</h1> -->
+                        <form id="feeCalculatorForm">
+                            <label for="caseAmount">诉讼金额:</label>
+                            <input type="number" id="caseAmount" name="caseAmount" required>
+                            <span id="caseAmount-uppercase"></span>
+                            <br>
+                            <label for="caseTypeSelect">案件类型:</label>
+                            <select class="ui dropdown" id="caseTypeSelect" name="caseTypeSelect">
+                                <option value="property">财产案件</option>
+                                <option value="divorce">离婚案件</option>
+                                <option value="personalityRights">人格权案件</option>
+                                <option value="otherNonProperty">其他非财产案件</option>
+                                <option value="intellectualPropertyNoAmount">知识产权无金额</option>
+                                <option value="laborDispute">劳动争议案件</option>
+                                <option value="specialAdministrative">特殊行政案件</option>
+                                <option value="generalAdministrative">其他行政案件</option>
+                                <option value="jurisdictionObjection">管辖异议不成立</option>
+                            </select>
+                            <br>
+                            <button type="button" id="submitBtn" onclick="calculateCaseFees()">计算费用</button>
+                        </form>
+                        <div id="caseFeeResults"></div>
+                    </div>
+
+                    <!-- 仲裁费计算器 -->
+                    <div id="arbitration-fee-calculator" class="sub-calculator" style="display: none;">
+                        <!-- <h1>哈滨仲裁委员会仲裁费计算器</h1> -->
+                        <form id="arbitrationFeeCalculator">
+                            <div class="form-group">
+                                <label for="amount">争议金额（元）:</label>
+                                <input type="number" id="amount" name="amount" required>
+                                <span id="amount-uppercase"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="caseType">案件类型:</label>
+                                <select class="ui dropdown" id="caseType" name="caseType" required>
+                                    <option value="general">一般案件</option>
+                                    <option value="special">特殊案件</option>
+                                    <option value="onlineSingle">网络仲裁单个案件</option>
+                                    <option value="onlineGroup100">网络仲裁集团案件（100件及以上）</option>
+                                    <option value="onlineGroup1000">网络仲裁集团案件（1000件及以上）</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="refundType">退费情况:</label>
+                                <select class="ui dropdown" id="refundType" name="refundType">
+                                    <option value="">无退费</option>
+                                    <option value="beforeNotice">发出仲裁通知书前撤回申请</option>
+                                    <option value="beforePanel">仲裁庭组成前撤回申请或达成和解</option>
+                                    <option value="afterPanelNotHearing">仲裁庭组成后未开庭审理</option>
+                                    <option value="afterPanelAndHearing">仲裁庭组成并已开庭审理</option>
+                                    <option value="networkBeforeNotice">网络仲裁案件：发出仲裁通知书前撤回申请</option>
+                                    <option value="networkAfterPanelNotHearing">网络仲裁集团案件：仲裁庭组成后未开庭审理</option>
+                                    <option value="networkAfterPanelAndHearing">网络仲裁集团案件：仲裁庭组成并已开庭审理</option>
+                                </select>
+                            </div>
+                            <button type="button" id="calculateArbitrationFees"
+                                onclick="calculateArbitrationFees()">自动计算费用</button>
+                        </form>
+                        <div class="results" id="arbitrationFeeResults">
+                            <h2>自动计算结果</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                    <!-- 科学计算器 -->
+            <div class="side-container">
+                <div class="calculator">
+                    <div id="entrybox">
+                        <p id="history">0</p>
+                        <p id="answer">0</p>
+                    </div>
+                    <div id="buttons">
+                        <button class="red" value="ac">AC</button>
+                        <button class="red" value="ce">CE</button>
+                        <button value="/">&divide;</button>
+                        <button value="*">*</button>
+                        
+                        <button value="7">7</button>
+                        <button value="8">8</button>
+                        <button value="9">9</button>
+                        <button value="-">-</button>
+                        
+                        <button value="4">4</button>
+                        <button value="5">5</button>
+                        <button value="6">6</button>
+                        <button value="+">+</button>
+                        
+                        <button value="1">1</button>
+                        <button value="2">2</button>
+                        <button value="3">3</button>
+                        <button id="equal-button" value="=">=</button>
+                        
+                        <button id="zero-button" value="0">0</button>
+                        <button value=".">.</button>
+                        <button class="invisible">N</button>
+                    </div>
+                </div>
+
+                <!-- 临时便签区域保持不变 -->
+                <div class="note-container">
+                    <h3>临时便签</h3>
+                    <textarea id="temp-note" placeholder="在这里粘贴临时内容..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="ui inverted vertical footer segment">
+            <div class="item" style="text-align:center">&copy;2017 Designed and built with all the love and passion in
+                the world by 张明浩.</div>
+            <div class="item" style="text-align:center"><a class="item" href="https://beian.miit.gov.cn"
+                    target="_blank">黑ICP备2021005096号</a></div>
+        </div>
+    </div>
+    <script type="text/javascript" src="../assets/js/jquery-3.2.1.min.js"></script> 
+    <script type="text/javascript" src="../assets/js/semantic.min.js" defer></script>
+    <script type="text/javascript" src="../assets/js/customize.js" defer></script>
+    <script src="../calculator/script.js"></script>
+    <script src="chinese-days-2.0.0.min.js" defer></script>
+    <!-- 使用 defer 属性加载脚本 -->
+    <!-- 
+    <script src="http://ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.bootcss.com/bootstrap/3.3.0/css/bootstrap.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.4.1/semantic.min.js" defer></script>
+    <script src="chinese-days-2.0.0.min.js" defer></script> -->
+
+</body>
+
+</html>
