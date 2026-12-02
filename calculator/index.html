@@ -87,7 +87,7 @@
 
                     <!-- LPR利息计算器 -->
                     <div id="lpr-calculator" class="sub-calculator">
-                         <p>更新：2025年9月22日贷款市场报价利率（LPR）为：1年期LPR为3.0%，5年期以上LPR为3.5%。<a href="http://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125440/3876551/index.html" target="_blank">官方链接</a></p>
+                         <p><span id="lpr-status"></span> <a href="https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html" target="_blank" rel="noopener">历期报价</a></p>
                         <form id="interest-form">
                             <div class="form-group">
                                 <label for="principal">输入金额：</label>
@@ -506,7 +506,9 @@
                 <!-- 临时便签区域保持不变 -->
                 <div class="note-container">
                     <h3>临时便签</h3>
-                    <textarea id="temp-note" placeholder="在这里粘贴临时内容..."></textarea>
+                    <p id="note-storage">内容自动保存在本机浏览器，关闭页面后仍可查看。</p>
+                    <textarea aria-label="临时便签" aria-describedby="note-storage" id="temp-note" placeholder="在这里粘贴临时内容..."></textarea>
+                    <button type="button" id="clear-note">清空便签</button>
                 </div>
             </div>
         </div>

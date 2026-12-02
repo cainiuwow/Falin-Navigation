@@ -1,6 +1,6 @@
 "use strict";
 
-// LPR利率表---2024-09-28-分段计算
+// 中国银行公布的逐月 LPR 历史报价，按公布日升序排列。
 const lprRates = [
     { date: '2019-08-20', '1-year': 0.0425, '5-year': 0.0485 },
     { date: '2019-09-20', '1-year': 0.0420, '5-year': 0.0485 },
@@ -20,7 +20,7 @@ const lprRates = [
     { date: '2020-11-20', '1-year': 0.0385, '5-year': 0.0465 },
     { date: '2020-12-21', '1-year': 0.0385, '5-year': 0.0465 },
     { date: '2021-01-20', '1-year': 0.0385, '5-year': 0.0465 },
-    { date: '2021-02-20', '1-year': 0.0385, '5-year': 0.0465 },
+    { date: '2021-02-22', '1-year': 0.0385, '5-year': 0.0465 },
     { date: '2021-03-22', '1-year': 0.0385, '5-year': 0.0465 },
     { date: '2021-04-20', '1-year': 0.0385, '5-year': 0.0465 },
     { date: '2021-05-20', '1-year': 0.0385, '5-year': 0.0465 },
@@ -41,7 +41,7 @@ const lprRates = [
     { date: '2022-08-22', '1-year': 0.0365, '5-year': 0.0430 },
     { date: '2022-09-20', '1-year': 0.0365, '5-year': 0.0430 },
     { date: '2022-10-20', '1-year': 0.0365, '5-year': 0.0430 },
-    { date: '2022-11-20', '1-year': 0.0365, '5-year': 0.0430 },
+    { date: '2022-11-21', '1-year': 0.0365, '5-year': 0.0430 },
     { date: '2022-12-20', '1-year': 0.0365, '5-year': 0.0430 },
     { date: '2023-01-20', '1-year': 0.0365, '5-year': 0.0430 },
     { date: '2023-02-20', '1-year': 0.0365, '5-year': 0.0430 },
@@ -62,6 +62,8 @@ const lprRates = [
     { date: '2024-05-20', '1-year': 0.0345, '5-year': 0.0395 },
     { date: '2024-06-20', '1-year': 0.0345, '5-year': 0.0395 },
     { date: '2024-07-22', '1-year': 0.0335, '5-year': 0.0385 },
+    { date: '2024-08-20', '1-year': 0.0335, '5-year': 0.0385 },
+    { date: '2024-09-20', '1-year': 0.0335, '5-year': 0.0385 },
     { date: '2024-10-21', '1-year': 0.0310, '5-year': 0.0360 },
     { date: '2024-11-20', '1-year': 0.0310, '5-year': 0.0360 },
     { date: '2024-12-20', '1-year': 0.0310, '5-year': 0.0360 },
@@ -69,8 +71,44 @@ const lprRates = [
     { date: '2025-02-20', '1-year': 0.0310, '5-year': 0.0360 },
     { date: '2025-03-20', '1-year': 0.0310, '5-year': 0.0360 },
     { date: '2025-04-21', '1-year': 0.0310, '5-year': 0.0360 },
-    { date: '2025-05-20', '1-year': 0.0300, '5-year': 0.0350 }
+    { date: '2025-05-20', '1-year': 0.0300, '5-year': 0.0350 },
+    { date: '2025-06-20', '1-year': 0.0300, '5-year': 0.0350 },
+    { date: '2025-07-21', '1-year': 0.0300, '5-year': 0.0350 },
+    { date: '2025-08-20', '1-year': 0.0300, '5-year': 0.0350 },
+    { date: '2025-09-22', '1-year': 0.0300, '5-year': 0.0350 },
+    { date: '2025-10-20', '1-year': 0.0300, '5-year': 0.0350 },
+    { date: '2025-11-20', '1-year': 0.0300, '5-year': 0.0350 },
+    { date: '2025-12-22', '1-year': 0.0300, '5-year': 0.0350 },
+    { date: '2026-01-20', '1-year': 0.0300, '5-year': 0.0350 },
+    { date: '2026-02-24', '1-year': 0.0300, '5-year': 0.0350 },
+    { date: '2026-03-20', '1-year': 0.0300, '5-year': 0.0350 },
+    { date: '2026-04-20', '1-year': 0.0300, '5-year': 0.0350 },
+    { date: '2026-05-20', '1-year': 0.0300, '5-year': 0.0350 },
+    { date: '2026-06-22', '1-year': 0.0300, '5-year': 0.0350 },
+    { date: '2026-07-20', '1-year': 0.0300, '5-year': 0.0350 },
+    { date: '2026-08-20', '1-year': 0.0300, '5-year': 0.0350 },
+    { date: '2026-09-20', '1-year': 0.0300, '5-year': 0.0350 },
+    { date: '2026-10-20', '1-year': 0.0300, '5-year': 0.0350 },
+    { date: '2026-11-20', '1-year': 0.0300, '5-year': 0.0350 }
 ];
+
+
+const latestLpr = lprRates[lprRates.length - 1];
+const lastLprChange = lprRates.filter((rate, i) => i === 0 ||
+    rate['1-year'] !== lprRates[i - 1]['1-year'] ||
+    rate['5-year'] !== lprRates[i - 1]['5-year']).pop();
+const lprCoverage = `LPR 已核验至 ${formatDate(new Date(latestLpr.date))} 公告`;
+
+document.getElementById('lpr-status').textContent =
+    `${lprCoverage}。最近一次变动为 ${formatDate(new Date(lastLprChange.date))}。` +
+    `本期一年期 ${(latestLpr['1-year'] * 100).toFixed(2)}%，五年期以上 ${(latestLpr['5-year'] * 100).toFixed(2)}%。`;
+
+function lprCoverageNote(endDate) {
+    if (endDate.toISOString().slice(0, 7) > latestLpr.date.slice(0, 7)) {
+        return `\n${lprCoverage}。截止日期超出已核验月份，超出部分暂按末期报价估算。`;
+    }
+    return `\n${lprCoverage}。`;
+}
 
 // 金额转换为大写人民币
 function convertToChineseCurrency(num) {
@@ -126,7 +164,7 @@ function calculateInterest() {
     console.log('calculateInterest function called');
     const principal = parseFloat(document.getElementById('principal').value);
     const startDate = new Date(document.getElementById('start-date').value);
-    const endDate = new Date(document.getElementById('end-date').value) || new Date();
+    const endDate = new Date(document.getElementById('end-date').value);
     const dayCountMethod = document.getElementById('day-count-method').value;
     const yearDay = parseInt(document.getElementById('year-day').value);
     const rateMode = document.getElementById('rate-mode').value;
@@ -146,33 +184,17 @@ function calculateInterest() {
 
     const totalDays = daysBetween(startDate, endDate, dayCountMethod);
 
-    let currentDate = new Date(startDate);
+    let currentDate = firstInterestDate(startDate, dayCountMethod);
     let totalInterest = 0;
     let resultText = '';
 
-    const lprStartDate = new Date('2019-08-20');
-
-    // 处理2019年8月20日之前的部分
-    if (startDate < lprStartDate) {
-        const preLprEndDate = new Date(Math.min(endDate.getTime(), lprStartDate.getTime() - 24 * 60 * 60 * 1000));
-        const preLprDays = daysBetween(startDate, preLprEndDate, dayCountMethod);
-        const preLprRate = rateMode === '1-year' ? 0.0435 : 0.049;
-        const preLprInterest = (principal * preLprRate * preLprDays * rateMultiplier) / yearDay;
-
-        resultText += `${formatDate(startDate)}至${formatDate(preLprEndDate)} 利率：${(preLprRate * 100).toFixed(2)}%`;
-        resultText += `  利息计算公式：${preLprDays}X(${preLprRate.toFixed(4)}X${principal}/${yearDay})X${rateMultiplier}=${preLprInterest.toFixed(2)}元\n`;
-        totalInterest += preLprInterest;
-        currentDate = new Date(lprStartDate);
-    }
-
-    // 处理2019年8月20日及之后的部分
     while (currentDate <= endDate) {
         const currentRate = getRateForDate(currentDate, rateMode);
         let nextRateChangeDate = getNextRateChangeDate(currentDate, rateMode);
         nextRateChangeDate = new Date(Math.min(nextRateChangeDate.getTime(), endDate.getTime() + 24 * 60 * 60 * 1000));
 
         const periodEndDate = new Date(Math.min(nextRateChangeDate.getTime() - 24 * 60 * 60 * 1000, endDate.getTime()));
-        const days = daysBetween(currentDate, periodEndDate, dayCountMethod);
+        const days = daysBetween(currentDate, periodEndDate, 'both');
         const interest = (principal * currentRate * days * rateMultiplier) / yearDay;
 
         resultText += `${formatDate(currentDate)}至${formatDate(periodEndDate)} 利率：${(currentRate * 100).toFixed(2)}%`;
@@ -191,6 +213,7 @@ function calculateInterest() {
     finalResult += `按照${rateMode === '1-year' ? '1年期' : '5年期'}LPR利率计算，利息开始日期：${formatDate(startDate)}，截止日期：${formatDate(endDate)}，计息天数：${totalDays}天，一年天数：${yearDay}天，倍率:${rateMultiplier}倍利率。\n`;
     finalResult += `分段利息计算如下：\n${resultText}`;
 
+    if (endDate >= new Date(lprRates[0].date)) finalResult += lprCoverageNote(endDate);
     const resultElement = document.getElementById('result');
     if (resultElement) {
         resultElement.innerText = finalResult;
@@ -201,8 +224,14 @@ function calculateInterest() {
     console.log('LPR计算结果:', finalResult);
 }
 
+function firstInterestDate(startDate, dayCountMethod) {
+    const first = new Date(startDate);
+    if (dayCountMethod === 'exclude-start') first.setUTCDate(first.getUTCDate() + 1);
+    return first;
+}
+
 function formatDate(date) {
-    return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日`;
+    return `${date.getUTCFullYear()}年${date.getUTCMonth() + 1}月${date.getUTCDate()}日`;
 }
 
 // 获取指定期的利率
@@ -231,7 +260,7 @@ function getNextRateChangeDate(date, rateMode) {
             return new Date(lprRates[i].date);
         }
     }
-    return new Date('9999-12-31'); // 如果没有下一个变化日期，返回一个远期日期
+    return new Date(8640000000000000); // 如果没有下一个变化日期，返回一个远期日期
 }
 
 // 计算违约金及固定利率利息
@@ -346,57 +375,6 @@ const benchmarkRates = [
   { date: '2015-10-24', '6m': 0.0435, '1y': 0.0435, '3y': 0.0475, '5y': 0.0475, '5y+': 0.0490 }
 ];
 
-// 获取同期同类贷款利率
-function getBenchmarkRateForDate(date, rateMode) {
-  if (date < new Date('2006-08-19')) {
-    // 返回2006年8月19日之前的默认利率
-    return benchmarkRates[0][rateMode];
-  }
-  
-  for (let i = benchmarkRates.length - 1; i >= 0; i--) {
-    if (new Date(benchmarkRates[i].date) <= date) {
-      return benchmarkRates[i][rateMode];
-    }
-  }
-  return 0;
-}
-
-// 获取下一个同期同类贷款利率变化日期
-function getNextBenchmarkRateChangeDate(date, rateMode) {
-  let currentRate = getBenchmarkRateForDate(date, rateMode);
-  
-  for (let i = 0; i < benchmarkRates.length; i++) {
-    if (new Date(benchmarkRates[i].date) > date && benchmarkRates[i][rateMode] !== currentRate) {
-      return new Date(benchmarkRates[i].date);
-    }
-  }
-  return new Date('9999-12-31'); // 如果没有下一个变化日期，返回一个远期日期
-}
-
-// 自动判断适用的LPR利率
-function getApplicableLPRRate(date, loanTerm) {
-    if (loanTerm <= 5 * 365) {
-        return getRateForDate(date, '1-year');
-    } else {
-        return getRateForDate(date, '5-year');
-    }
-}
-
-// 自动判断适用的同期同类贷款利率
-function getApplicableBenchmarkRate(date, loanTerm) {
-    if (loanTerm <= 6 * 30) {
-        return getBenchmarkRateForDate(date, '6m');
-    } else if (loanTerm <= 365) {
-        return getBenchmarkRateForDate(date, '1y');
-    } else if (loanTerm <= 3 * 365) {
-        return getBenchmarkRateForDate(date, '3y');
-    } else if (loanTerm <= 5 * 365) {
-        return getBenchmarkRateForDate(date, '5y');
-    } else {
-        return getBenchmarkRateForDate(date, '5y+');
-    }
-}
-
 // 计算混合利率利息
 function calculateMixedInterest() {
     const principal = parseFloat(document.getElementById('mixed-principal').value);
@@ -414,7 +392,7 @@ function calculateMixedInterest() {
     const totalDays = daysBetween(startDate, endDate, dayCountMethod);
     const lprStartDate = new Date('2019-08-20');
 
-    let currentDate = new Date(startDate);
+    let currentDate = firstInterestDate(startDate, dayCountMethod);
     let totalInterest = 0;
     let resultText = '';
 
@@ -434,7 +412,7 @@ function calculateMixedInterest() {
         nextRateChangeDate = new Date(Math.min(nextRateChangeDate.getTime(), lprStartDate.getTime(), endDate.getTime() + 24 * 60 * 60 * 1000));
 
         const periodEndDate = new Date(Math.min(nextRateChangeDate.getTime() - 24 * 60 * 60 * 1000, endDate.getTime()));
-        const days = daysBetween(currentDate, periodEndDate, dayCountMethod);
+        const days = daysBetween(currentDate, periodEndDate, 'both');
         const interest = (principal * benchmarkRate * days * rateMultiplier) / yearDay;
 
         resultText += `${formatDate(currentDate)}至${formatDate(periodEndDate)} (同期同类贷款利率)\n`;
@@ -448,14 +426,15 @@ function calculateMixedInterest() {
     }
 
     // 处理2019年8月20日及之后的部分
-    if (currentDate < endDate && currentDate >= lprStartDate) {
+    if (currentDate <= endDate && currentDate >= lprStartDate) {
         while (currentDate <= endDate) {
-            const lprRate = getApplicableLPRRate(currentDate, loanTerm);
-            let nextRateChangeDate = getNextRateChangeDate(currentDate, lprRate === getRateForDate(currentDate, '1-year') ? '1-year' : '5-year');
+            const lprMode = loanTerm <= 5 * 365 ? '1-year' : '5-year';
+            const lprRate = getRateForDate(currentDate, lprMode);
+            let nextRateChangeDate = getNextRateChangeDate(currentDate, lprMode);
             nextRateChangeDate = new Date(Math.min(nextRateChangeDate.getTime(), endDate.getTime() + 24 * 60 * 60 * 1000));
 
             const periodEndDate = new Date(Math.min(nextRateChangeDate.getTime() - 24 * 60 * 60 * 1000, endDate.getTime()));
-            const days = daysBetween(currentDate, periodEndDate, dayCountMethod);
+            const days = daysBetween(currentDate, periodEndDate, 'both');
             const interest = (principal * lprRate * days * rateMultiplier) / yearDay;
 
             resultText += `${formatDate(currentDate)}至${formatDate(periodEndDate)} (LPR利率)\n`;
@@ -477,6 +456,7 @@ function calculateMixedInterest() {
     finalResult += `总利息：${totalInterest.toFixed(2)}元，本息共计：${totalAmount.toFixed(2)}元\n\n`;
     finalResult += `分段利息计算如下：\n${resultText}`;
 
+    if (endDate >= new Date(lprRates[0].date)) finalResult += lprCoverageNote(endDate);
     const resultElement = document.getElementById('mixed-result');
     if (resultElement) {
         resultElement.innerText = finalResult;
@@ -486,118 +466,6 @@ function calculateMixedInterest() {
 
     console.log('混合利率计算结果:', finalResult);
 }
-
-// 添加 getRateModeDescription 函数
-function getRateModeDescription(rateMode) {
-    switch (rateMode) {
-        case '6m': return '六个月以内（含六个月）';
-        case '1y': return '六个月至一年（含一年）';
-        case '3y': return '一至三年（含三年）';
-        case '5y': return '三至五年（含五年）';
-        case '5y+': return '五年以上';
-        default: return '';
-    }
-}
-
-// 计算同期同类贷款利息
-function calculateBenchmarkInterest() {
-    const principal = parseFloat(document.getElementById('benchmark-principal').value);
-    const startDate = new Date(document.getElementById('benchmark-start-date').value);
-    const endDate = new Date(document.getElementById('benchmark-end-date').value);
-    const dayCountMethod = document.getElementById('benchmark-day-count-method').value;
-    const yearDay = parseInt(document.getElementById('benchmark-year-day').value);
-    const rateMode = document.getElementById('benchmark-rate-mode').value;
-    const rateMultiplier = parseFloat(document.getElementById('benchmark-rate-multiplier').value);
-
-    if (endDate < startDate) {
-        document.getElementById('benchmark-result').innerText = "日期填写错误，截止日期早于开始日期，请重新填写。";
-        return;
-    }
-
-    const totalDays = daysBetween(startDate, endDate, dayCountMethod);
-    let currentDate = new Date(startDate);
-    let totalInterest = 0;
-    let resultText = '';
-
-    while (currentDate <= endDate) {
-        const benchmarkRate = getBenchmarkRateForDate(currentDate, rateMode);
-        let nextRateChangeDate = getNextBenchmarkRateChangeDate(currentDate, rateMode);
-        nextRateChangeDate = new Date(Math.min(nextRateChangeDate.getTime(), endDate.getTime() + 24 * 60 * 60 * 1000));
-
-        const periodEndDate = new Date(Math.min(nextRateChangeDate.getTime() - 24 * 60 * 60 * 1000, endDate.getTime()));
-        const days = daysBetween(currentDate, periodEndDate, dayCountMethod);
-        const interest = (principal * benchmarkRate * days * rateMultiplier) / yearDay;
-
-        resultText += `${formatDate(currentDate)}至${formatDate(periodEndDate)} 利率：${(benchmarkRate * 100).toFixed(2)}%\n`;
-        resultText += `利息计算公式：${days}X(${benchmarkRate.toFixed(4)}X${principal}/${yearDay})X${rateMultiplier}=${interest.toFixed(2)}元\n\n`;
-        totalInterest += interest;
-
-        if (nextRateChangeDate > endDate) {
-            break;
-        }
-        currentDate = nextRateChangeDate;
-    }
-
-    const totalAmount = principal + totalInterest;
-
-    let finalResult = `本金：${principal.toFixed(2)}元\n`;
-    finalResult += `计息天数：${totalDays}天，一年天数：${yearDay}天，倍率:${rateMultiplier}倍利率`;
-    finalResult += ` 利息标准：${getRateModeDescription(rateMode)}\n\n`;
-    finalResult += `总利息：${totalInterest.toFixed(2)}元，本息共计：${totalAmount.toFixed(2)}元\n\n`;
-    finalResult += `分段利息计算如下：\n${resultText}`;
-
-    const resultElement = document.getElementById('benchmark-result');
-    if (resultElement) {
-        resultElement.innerText = finalResult;
-    } else {
-        console.error('Element with id "benchmark-result" not found');
-    }
-}
-
-// 获取指定日期的同期同类贷款利率
-function getBenchmarkRateForDate(date, rateMode) {
-    for (let i = benchmarkRates.length - 1; i >= 0; i--) {
-        if (new Date(benchmarkRates[i].date) <= date) {
-            return benchmarkRates[i][rateMode];
-        }
-    }
-    return 0; // 如果没有找到匹配的利率，返回0
-}
-
-// 获取下一个同期同类贷款利率变化日期
-function getNextBenchmarkRateChangeDate(date, rateMode) {
-    let currentRate = getBenchmarkRateForDate(date, rateMode);
-    
-    for (let i = 0; i < benchmarkRates.length; i++) {
-        if (new Date(benchmarkRates[i].date) > date && benchmarkRates[i][rateMode] !== currentRate) {
-            return new Date(benchmarkRates[i].date);
-        }
-    }
-    return new Date('9999-12-31'); // 如果没有下一个变化日期，返回一个远期日期
-}
-
-// 获取利率模式描述
-function getRateModeDescription(rateMode) {
-    switch (rateMode) {
-        case '6m': return '六个月以内（含六个月）';
-        case '1y': return '六个月至一年（含一年）';
-        case '3y': return '一至三年（含三年）';
-        case '5y': return '三至五年（含五年）';
-        case '5y+': return '五年以上';
-        default: return '';
-    }
-}
-
-// 在文档加载完成后添加事件监听器
-document.addEventListener('DOMContentLoaded', function() {
-    const benchmarkForm = document.getElementById('benchmark-form');
-    if (benchmarkForm) {
-        benchmarkForm.addEventListener('submit', function(event) {
-            event.preventDefault();
-            calculateBenchmarkInterest();
-        });
-    }
-});
 
 // 在文件底部添加这段代码
 document.addEventListener('DOMContentLoaded', function() {
@@ -621,37 +489,7 @@ document.addEventListener('DOMContentLoaded', function() {
         showSubCalculator('litigation-fee-calculator');
     });
     
-    const interestForm = document.getElementById('interest-form');
-    if (interestForm) {
-        interestForm.addEventListener('submit', function(event) {
-            event.preventDefault();
-            calculateInterest();
-        });
-    }
 
-    const calculateButton = document.querySelector('#interest-form button[type="submit"]');
-    if (calculateButton) {
-        calculateButton.addEventListener('click', function(event) {
-            event.preventDefault();
-            calculateInterest();
-        });
-    }
-
-    const mixedForm = document.getElementById('mixed-form');
-    if (mixedForm) {
-        mixedForm.addEventListener('submit', function(event) {
-            event.preventDefault();
-            calculateMixedInterest();
-        });
-    }
-
-    const mixedCalculateButton = document.querySelector('#mixed-form button[type="submit"]');
-    if (mixedCalculateButton) {
-        mixedCalculateButton.addEventListener('click', function(event) {
-            event.preventDefault();
-            calculateMixedInterest();
-        });
-    }
 });
 
 function showCalculator(calculatorId) {
@@ -741,22 +579,6 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 document.addEventListener('DOMContentLoaded', function() {
-    const interestForm = document.getElementById('interest-form');
-    if (interestForm) {
-        interestForm.addEventListener('submit', function(event) {
-            event.preventDefault();
-            calculateInterest();
-        });
-    }
-
-    const calculateButton = document.querySelector('#interest-form button[type="submit"]');
-    if (calculateButton) {
-        calculateButton.addEventListener('click', function(event) {
-            event.preventDefault();
-            calculateInterest();
-        });
-    }
-
     // 主计算器选择器
     const calculatorSelectors = document.querySelectorAll('.calculator-selector button');
     const calculatorSections = document.querySelectorAll('.calculator-section');
@@ -803,6 +625,11 @@ document.addEventListener('DOMContentLoaded', function() {
             fixedRateOptions.style.display = 'none';
             penaltyOptions.style.display = 'block';
         }
+    });
+
+    document.getElementById('interest-form').addEventListener('submit', function(event) {
+        event.preventDefault();
+        calculateInterest();
     });
 
     document.getElementById('benchmark-form')?.addEventListener('submit', function(event) {
@@ -853,7 +680,7 @@ function calculateBenchmarkInterest() {
     }
 
     const totalDays = daysBetween(startDate, endDate, dayCountMethod);
-    let currentDate = new Date(startDate);
+    let currentDate = firstInterestDate(startDate, dayCountMethod);
     let totalInterest = 0;
     let resultText = '';
 
@@ -863,7 +690,7 @@ function calculateBenchmarkInterest() {
         nextRateChangeDate = new Date(Math.min(nextRateChangeDate.getTime(), endDate.getTime() + 24 * 60 * 60 * 1000));
 
         const periodEndDate = new Date(Math.min(nextRateChangeDate.getTime() - 24 * 60 * 60 * 1000, endDate.getTime()));
-        const days = daysBetween(currentDate, periodEndDate, dayCountMethod);
+        const days = daysBetween(currentDate, periodEndDate, 'both');
         const interest = (principal * benchmarkRate * days * rateMultiplier) / yearDay;
 
         resultText += `${formatDate(currentDate)}至${formatDate(periodEndDate)} 利率：${(benchmarkRate * 100).toFixed(2)}%\n`;
@@ -911,7 +738,7 @@ function getNextBenchmarkRateChangeDate(date, rateMode) {
             return new Date(benchmarkRates[i].date);
         }
     }
-    return new Date('9999-12-31'); // 如果没有下一个变化日期，返回一个远期日期
+    return new Date(8640000000000000); // 如果没有下一个变化日期，返回一个远期日期
 }
 
 // 获取利率模式描述
@@ -925,17 +752,6 @@ function getRateModeDescription(rateMode) {
         default: return '';
     }
 }
-
-// 在文档加载完成后添加事件监听器
-document.addEventListener('DOMContentLoaded', function() {
-    const benchmarkForm = document.getElementById('benchmark-form');
-    if (benchmarkForm) {
-        benchmarkForm.addEventListener('submit', function(event) {
-            event.preventDefault();
-            calculateBenchmarkInterest();
-        });
-    }
-});
 
 window.onerror = function(message, source, lineno, colno, error) {
     console.error('An error occurred:', message, 'at', source, 'line', lineno);
@@ -1765,6 +1581,12 @@ document.addEventListener('DOMContentLoaded', function() {
     notepadTextarea.value = localStorage.getItem('tempNoteContent') || '';
     
     // 当内容变化时保存到本地存储
+    document.getElementById('clear-note').addEventListener('click', function() {
+        localStorage.removeItem('tempNoteContent');
+        notepadTextarea.value = '';
+        notepadTextarea.focus();
+    });
+
     notepadTextarea.addEventListener('input', function() {
         localStorage.setItem('tempNoteContent', this.value);
     });
